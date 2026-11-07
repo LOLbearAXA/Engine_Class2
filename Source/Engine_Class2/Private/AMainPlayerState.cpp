@@ -4,7 +4,7 @@
 #include "AMainPlayerState.h"
 #include "Net/UnrealNetwork.h"
 
-void AAMainPlayerState::AddPlayerScore(int amount)
+void AAMainPlayerState::AddPlayerScore(int32 amount)
 {
 	PlayerScore += amount;
 }

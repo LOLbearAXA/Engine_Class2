@@ -16,13 +16,13 @@ class ENGINE_CLASS2_API AAMainPlayerState : public APlayerState
 	
 public:
 	UFUNCTION(BlueprintPure)
-	int GetPlayerScore() const { return PlayerScore; }
+	int32 GetPlayerScore() const { return PlayerScore; }
 
 	UFUNCTION(BlueprintCallable)
-	void AddPlayerScore(int amount);
+	void AddPlayerScore(int32 amount);
 
 private:
 	UPROPERTY(VisibleAnywhere)
-	int PlayerScore = 0; // set to 0 by defalut
+	int32 PlayerScore = 0; // set to 0 by defalut
 
 };

@@ -6,6 +6,7 @@
 #include "Engine/Engine.h"
 #include "GameFramework/Character.h"
 #include "AMainPlayerState.h"
+#include "PlayerHUD.h"
 
 // Sets default values
 AATreasureChest::AATreasureChest()
@@ -61,11 +62,22 @@ void AATreasureChest::OnBeginOverlapComponentEvent(UPrimitiveComponent* Overlapp
 	ACharacter* tempChar = Cast<ACharacter>(OtherActor);
 
 	if (tempChar){
-		Collect();
 		AAMainPlayerState* tempPS = tempChar->GetPlayerState<AAMainPlayerState>();
-
-		if (tempPS && !bCollected) { // increase score
+		
+		// get controller and HUD
+		APlayerController* tempPC = tempPS->GetPlayerController();
+		AHUD* tempHUD = nullptr;
+		if (IsValid(tempPC)) {
+			tempHUD = tempPC->GetHUD();
+		}
+		
+		if (IsValid(tempPS) && !bCollected) { // increase score
+			Collect();
 			tempPS->AddPlayerScore(5);
+			APlayerHUD* tempPlayerHud = Cast<APlayerHUD>(tempHUD);
+			if (IsValid(tempPlayerHud)) {
+				tempPlayerHud->updateScore(tempPS->GetPlayerScore());
+			}
 		}
 
 		if (GEngine) {
