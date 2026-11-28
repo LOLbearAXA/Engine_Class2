@@ -7,4 +7,6 @@
 void AAMainPlayerState::AddPlayerScore(int32 amount)
 {
 	PlayerScore += amount;
+	CallUpdateTeamScore(amount);
 }
+

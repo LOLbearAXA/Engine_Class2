@@ -20,6 +20,5 @@ void APlayerHUD::updateScore(int32 score)
 {
 	if (IsValid(HudRef)) {
 		HudRef->UpdateMyScore(score);
-		
 	}
 }

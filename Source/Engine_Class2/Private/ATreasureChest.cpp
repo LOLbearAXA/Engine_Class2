@@ -7,6 +7,7 @@
 #include "GameFramework/Character.h"
 #include "AMainPlayerState.h"
 #include "PlayerHUD.h"
+#include "Net/UnrealNetwork.h"
 
 // Sets default values
 AATreasureChest::AATreasureChest()
@@ -61,7 +62,7 @@ void AATreasureChest::OnBeginOverlapComponentEvent(UPrimitiveComponent* Overlapp
 {
 	ACharacter* tempChar = Cast<ACharacter>(OtherActor);
 
-	if (tempChar){
+	if (tempChar && HasAuthority()){
 		AAMainPlayerState* tempPS = tempChar->GetPlayerState<AAMainPlayerState>();
 		
 		// get controller and HUD
@@ -85,4 +86,10 @@ void AATreasureChest::OnBeginOverlapComponentEvent(UPrimitiveComponent* Overlapp
 		}
 	}
 	
+}
+
+// for sending replicated items to server code to replicate it
+void AATreasureChest::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+	DOREPLIFETIME(AATreasureChest, bCollected);
 }

@@ -21,6 +21,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void AddPlayerScore(int32 amount);
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void CallUpdateTeamScore(int32 amount);
+
 private:
 	UPROPERTY(VisibleAnywhere)
 	int32 PlayerScore = 0; // set to 0 by defalut

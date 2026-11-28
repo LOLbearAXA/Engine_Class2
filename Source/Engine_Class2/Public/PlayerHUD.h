@@ -7,6 +7,7 @@
 #include "PlayerHUD.generated.h"
 
 class UMainHud;
+class UUserWidget;
 
 /**
  * 
@@ -19,6 +20,9 @@ class ENGINE_CLASS2_API APlayerHUD : public AHUD
 public:
 	UFUNCTION(BlueprintCallable)
 	void updateScore(int32 score);
+
+	UFUNCTION(BlueprintPure)
+	UMainHud* GetWidgetRef() const { return HudRef; }
 
 private:
 
